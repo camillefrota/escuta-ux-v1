@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escuta UX — Plataforma V1 ArcelorMittal | Optimatech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* === OPTIMATECH DESIGN SYSTEM TOKENS === */
+    :root {
+      --ot-citrus: #E6E617;
+      --ot-graphite: #333333;
+      --ot-white: #FFFFFF;
+      --ot-ice: #F1F0F1;
+      --ot-gray: #908F8F;
+      --ot-steel: #808181;
+      --ot-iron: #6B6C6C;
+      --ot-carbon: #262626;
+      --ot-mist: #E3E2E1;
+      --ot-lemon: #EEE454;
+      --ot-amber: #FBB03B;
+      --ot-orange: #E65717;
+      --ot-sol-gemeo: #2794A8;
+
+      --bg: #FFFFFF;
+      --bg-subtle: #F1F0F1;
+      --surface: #FFFFFF;
+      --ink: #333333;
+      --ink-2: #6B6C6C;
+      --ink-3: #908F8F;
+      --line: #E3E2E1;
+      --accent: #E6E617;
+      --on-accent: #333333;
+      --focus: #2794A8;
+      --ok: #3F8F3A;
+      --warn: #FBB03B;
+      --danger: #E65717;
+
+      --font-display: 'Exo', system-ui, sans-serif;
+      --font-text: 'Sora', system-ui, sans-serif;
+
+      --s-1: 3px;
+      --s-2: 5px;
+      --s-3: 8px;
+      --s-4: 13px;
+      --s-5: 21px;
+      --s-6: 34px;
+      --s-7: 55px;
+
+      --r-xs: 3px;
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 13px;
+      --r-xl: 21px;
+      --r-pill: 999px;
+
+      --e-1: 0 1px 2px rgba(51,51,51,.08);
+      --e-2: 0 6px 21px -8px rgba(51,51,51,.22);
+      --e-3: 0 21px 55px -21px rgba(38,38,38,.38);
+
+      --ease-flow: cubic-bezier(.22,.8,.2,1);
+      --t-fast: 130ms;
+      --t-base: 210ms;
+      --rail: 264px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    /* === LAYOUT SHELL === */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--rail) 1fr;
+      min-height: 100vh;
+    }
+
+    .rail {
+      background: var(--ot-carbon);
+      color: var(--ot-white);
+      padding: var(--s-6) var(--s-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--s-4);
+      padding-bottom: var(--s-5);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 35%;
+      background: var(--accent);
+      color: var(--on-accent);
+      display: grid; place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .02em; }
+    .brand-sub { font-size: 12px; color: var(--ot-gray); margin-top: 2px; }
+
+    .rail-steps {
+      list-style: none;
+      margin: var(--s-6) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .rail-step {
+      display: flex;
+      align-items: center;
+      gap: var(--s-4);
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--r-md);
+      font-size: 13px;
+      color: var(--ot-gray);
+      transition: all var(--t-base) var(--ease-flow);
+      cursor: pointer;
+    }
+    .rail-step.active {
+      background: rgba(230,230,23,.14);
+      color: var(--ot-white);
+      font-weight: 600;
+    }
+    .rail-step.done { color: #CFCFCF; }
+    .rail-dot {
+      width: 22px; height: 22px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--ot-steel);
+      display: grid; place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .rail-step.active .rail-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .rail-step.done .rail-dot {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: var(--ot-white);
+    }
+
+    .rail-footer {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .rail-meta { font-size: 12px; color: var(--ot-gray); }
+    .btn-rail-admin {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--ot-white);
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--r-md);
+      font-family: var(--font-text);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-3);
+      transition: background var(--t-fast);
+    }
+    .btn-rail-admin:hover { background: rgba(255,255,255,.14); }
+
+    /* === MAIN CONTENT === */
+    .main {
+      padding: var(--s-6) var(--s-6) var(--s-7);
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .main.wide { max-width: 1160px; }
+
+    .progress-bar-wrap {
+      height: 5px;
+      background: var(--line);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      margin-bottom: var(--s-5);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 15%;
+      transition: width var(--t-base) var(--ease-flow);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: var(--s-6);
+      box-shadow: var(--e-1);
+      animation: fadeUp 240ms var(--ease-flow);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--ot-sol-gemeo);
+      margin-bottom: var(--s-3);
+    }
+    .card h1 { font-size: 30px; margin-bottom: var(--s-3); }
+    .card h2 { font-size: 24px; margin-bottom: var(--s-2); }
+    .lead { color: var(--ink-2); font-size: 15px; margin-bottom: var(--s-5); }
+
+    /* === FORM CONTROLS === */
+    .q-block {
+      padding: var(--s-5) 0;
+      border-top: 1px solid var(--line);
+    }
+    .q-block:first-of-type { border-top: none; padding-top: var(--s-3); }
+
+    .q-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: var(--s-2);
+    }
+    .q-help { font-size: 13px; color: var(--ink-2); margin-bottom: var(--s-4); }
+    .req { color: var(--danger); font-weight: 700; margin-left: 2px; }
+    .opt-tag {
+      font-family: var(--font-text);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-4);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: var(--s-2);
+    }
+
+    input[type="text"], input[type="email"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-family: var(--font-text);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--ot-white);
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(39,148,168,.16);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      margin-top: var(--s-3);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-3);
+      padding: 9px 15px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--line);
+      background: var(--ot-white);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--t-fast) var(--ease-flow);
+      text-align: left;
+    }
+    .chip:hover { border-color: var(--ot-graphite); }
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--ot-graphite);
+      color: var(--on-accent);
+      font-weight: 600;
+    }
+    .chip-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chip-dot.pos { background: var(--ok); }
+    .chip-dot.imp { background: var(--warn); }
+
+    /* Option cards */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-4);
+    }
+    .choice-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: var(--s-5);
+      background: var(--ot-white);
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--t-fast) var(--ease-flow);
+    }
+    .choice-card:hover { border-color: var(--ot-graphite); transform: translateY(-1px); }
+    .choice-card.selected {
+      border-color: var(--ot-graphite);
+      background: rgba(230,230,23,.14);
+      box-shadow: var(--e-1);
+    }
+    .choice-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: var(--s-2);
+    }
+    .choice-card-desc { font-size: 13px; color: var(--ink-2); }
+
+    /* Scale 1-5 */
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--s-3);
+      margin-top: var(--s-3);
+    }
+    .scale-btn {
+      padding: 13px 8px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--ot-white);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .scale-btn:hover { border-color: var(--ot-graphite); }
+    .scale-btn.selected {
+      background: var(--accent);
+      border-color: var(--ot-graphite);
+      color: var(--on-accent);
+    }
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: var(--s-2);
+    }
+
+    .low-score-highlight {
+      margin-top: var(--s-4);
+      padding: var(--s-4);
+      border-radius: var(--r-md);
+      background: rgba(251,176,59,.12);
+      border: 1px solid var(--warn);
+    }
+    .low-score-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A5A00;
+      margin-bottom: var(--s-2);
+      display: block;
+    }
+
+    /* === INTERACTIVE CALENDAR (UP TO 3 DATES) === */
+    .cal-box {
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: var(--s-4);
+      background: var(--ot-white);
+      margin-top: var(--s-3);
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--s-4);
+    }
+    .cal-month {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: capitalize;
+    }
+    .cal-nav {
+      display: flex;
+      gap: var(--s-2);
+    }
+    .cal-nav button {
+      width: 32px; height: 32px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--ot-white);
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cal-nav button:hover { background: var(--bg-subtle); }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      padding-bottom: var(--s-2);
+    }
+    .cal-day {
+      height: 36px;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font-text);
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .cal-day:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--ot-graphite);
+    }
+    .cal-day.selected {
+      background: var(--accent);
+      border-color: var(--ot-graphite);
+      color: var(--on-accent);
+      font-weight: 700;
+    }
+    .cal-day.today:not(.selected) {
+      border-color: var(--focus);
+      color: var(--focus);
+      font-weight: 700;
+    }
+    .cal-day:disabled {
+      color: #CCCCCC;
+      cursor: not-allowed;
+    }
+    .cal-selected-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-2);
+      margin-top: var(--s-4);
+      padding-top: var(--s-3);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ot-carbon);
+      color: var(--ot-white);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .date-pill button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* === BUTTONS === */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--s-6);
+      padding-top: var(--s-5);
+      border-top: 1px solid var(--line);
+      gap: var(--s-4);
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: var(--r-md);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all var(--t-fast) var(--ease-flow);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--ot-graphite);
+    }
+    .btn-primary:hover { background: var(--ot-lemon); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--ot-white);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--ot-graphite); }
+    .btn-dark {
+      background: var(--ot-carbon);
+      color: var(--ot-white);
+    }
+    .btn-dark:hover { background: var(--ot-graphite); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    .alert {
+      padding: var(--s-4);
+      border-radius: var(--r-md);
+      font-size: 13px;
+      margin-bottom: var(--s-4);
+    }
+    .alert-error { background: rgba(230,87,23,.10); border: 1px solid var(--danger); color: #9E3608; }
+    .alert-warn { background: rgba(251,176,59,.15); border: 1px solid var(--warn); color: #7A4F00; }
+    .alert-ok { background: rgba(63,143,58,.12); border: 1px solid var(--ok); color: #245B21; }
+
+    /* === ADMIN DASHBOARD === */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-4);
+      margin-bottom: var(--s-5);
+    }
+    .kpi {
+      background: var(--ot-white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: var(--s-5);
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .kpi-value { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--ink); margin-top: var(--s-2); }
+    .kpi-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+    .bar-row { display: grid; grid-template-columns: 200px 1fr 56px; align-items: center; gap: var(--s-4); margin-bottom: var(--s-3); font-size: 13px; }
+    .bar-track { height: 12px; background: var(--bg-subtle); border-radius: var(--r-pill); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--ot-sol-gemeo); border-radius: var(--r-pill); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: var(--s-3); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-family: var(--font-display); font-weight: 700; color: var(--ink-2); background: var(--bg-subtle); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-ok { background: rgba(63,143,58,.15); color: var(--ok); }
+    .badge-warn { background: rgba(251,176,59,.22); color: #8A5A00; }
+    .badge-info { background: rgba(39,148,168,.15); color: var(--focus); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-3);
+      margin-bottom: var(--s-5);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+    .auth-card {
+      max-width: 440px;
+      margin: var(--s-6) auto;
+    }
+    .divider {
+      display: flex; align-items: center; gap: var(--s-3);
+      color: var(--ink-3); font-size: 12px; margin: var(--s-4) 0;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .hidden { display: none !important; }
+    .mt-3 { margin-top: var(--s-3); }
+    .mt-4 { margin-top: var(--s-4); }
+    .mt-5 { margin-top: var(--s-5); }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { position: static; height: auto; padding: var(--s-4); }
+      .rail-steps { display: none; }
+      .main { padding: var(--s-4); }
+      .grid-2, .choice-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr 48px; }
+      .bar-row > span:first-child { grid-column: 1 / -1; margin-bottom: -6px; }
+    }
+
+    @media print {
+      .rail, .no-print { display: none !important; }
+      .shell { display: block; }
+      .main { max-width: 100%; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- SIDEBAR RAIL -->
+    <aside class="rail">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <div class="brand-title">Optimatech UX</div>
+            <div class="brand-sub">Escuta V1 · ArcelorMittal</div>
+          </div>
+        </div>
+        <ul id="rail-steps" class="rail-steps"></ul>
+      </div>
+
+      <div class="rail-footer">
+        <div class="rail-meta" id="storage-indicator">Modo Local (preview)</div>
+        <button type="button" class="btn-rail-admin" id="btn-toggle-admin">
+          🔒 Área da Editora
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main" id="main-area"></main>
+  </div>
+
+  <!-- Firebase SDK (carregado sob demanda via ESM apenas se FIREBASE_CONFIG for preenchido) -->
+  <script type="module">
+    /* =========================================================================
+       CONFIGURAÇÃO DO FIREBASE — PROJETO escuta-ux-arcelormittal
+       ========================================================================= */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyA0wNkf-pNuiGH8YFeMpJ70td-BIQNyxXo",
+      authDomain: "escuta-ux-arcelormittal.firebaseapp.com",
+      projectId: "escuta-ux-arcelormittal",
+      storageBucket: "escuta-ux-arcelormittal.firebasestorage.app",
+      messagingSenderId: "856232210744",
+      appId: "1:856232210744:web:ebb091c9e13441339f91cd"
+    };
+
+    const ADMIN_EMAIL = "camille.frota@optimatech.com.br";
+    const LOCAL_KEY = "optimatech_escuta_v2_responses";
+    const HAS_FIREBASE = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+    let fbAuth = null;
+    let fbDb = null;
+    let fbModules = {};
+    let currentUser = null;
+
+    async function initFirebaseIfConfigured() {
+      const ind = document.getElementById("storage-indicator");
+      if (!HAS_FIREBASE) {
+        ind.textContent = "Modo Local · configure FIREBASE_CONFIG p/ nuvem";
+        return;
+      }
+      try {
+        const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+        ]);
+        const app = initializeApp(FIREBASE_CONFIG);
+        fbAuth = authMod.getAuth(app);
+        fbDb = fsMod.getFirestore(app);
+        fbModules = { ...authMod, ...fsMod };
+        ind.textContent = "Conectado · Firebase Nuvem";
+
+        authMod.onAuthStateChanged(fbAuth, (user) => {
+          if (user && user.email?.toLowerCase() === ADMIN_EMAIL) {
+            currentUser = user;
+          } else {
+            currentUser = null;
+          }
+          if (state.mode === "admin") render();
+        });
+      } catch (err) {
+        console.error(err);
+        ind.textContent = "Erro Firebase · usando Modo Local";
+      }
+    }
+
+    /* =========================================================================
+       CATÁLOGO DE MÓDULOS E OPÇÕES (VERSÃO 2)
+       ========================================================================= */
+    const PERFIS_PRESET = ["Especialista", "Operador", "Gestão", "Outro"];
+
+    const MODULES = [
+      { id: "navegacao", label: "Navegação Geral da Plataforma", locked: true },
+      { id: "analises", label: "Gestão de Análises" },
+      { id: "dados", label: "Atualização de Dados Laboratoriais" },
+      { id: "rmix", label: "Formulação de RMIX" },
+      { id: "sucatas", label: "Auditoria de Sucatas" }
+    ];
+
+    const Q5_OPTIONS = [
+      "Clareza visual e organização das telas",
+      "Facilidade para encontrar os módulos no menu",
+      "Facilidade de performar ações",
+      "Facilidade de exportação de materiais",
+      "Rapidez para visualizar informações principais",
+      "Padronização entre as telas"
+    ];
+
+    const Q6_OPTIONS = [
+      "Dificuldade para saber onde clicar ou iniciar uma tarefa",
+      "Muitos passos/cliques para ações simples",
+      "Problemas de visualização no meu monitor/navegador",
+      "Nenhum atrito relevante até o momento"
+    ];
+
+    const Q8_OPTIONS = [
+      { type: "pos", text: "A visualização dos dados/indicadores está clara" },
+      { type: "pos", text: "Os estados vazios orientam bem o que fazer" },
+      { type: "imp", text: "Faltam filtros ou formas mais rápidas de busca" },
+      { type: "imp", text: "Faltam opções de exportação de dados" },
+      { type: "imp", text: "Alguma informação importante está difícil de enxergar" }
+    ];
+
+    const Q11_OPTIONS = [
+      "Preparar ou formatar a planilha CSV antes de subir",
+      "Preenchimento manual com muitos campos ou etapas",
+      "Falta de feedback claro quando ocorre erro na importação",
+      "Conferir se os dados subiram corretamente após o envio",
+      "O fluxo atual atende bem, sem grandes atritos"
+    ];
+
+    const Q14_OPTIONS = [
+      { type: "pos", text: "Consigo simular cenários e visualizar os resultados com clareza" },
+      { type: "pos", text: "O ajuste de limites e restrições faz sentido para a operação" },
+      { type: "imp", text: "Sinto insegurança se os teores químicos/estoques estão atualizados antes de rodar" },
+      { type: "imp", text: "Gostaria de comparar cenários ou exportar a receita com mais facilidade" },
+      { type: "imp", text: "Algum parâmetro técnico da tela está confuso ou pouco visível" }
+    ];
+
+    const Q17_OPTIONS = [
+      { type: "pos", text: "A estrutura geral do registro atende ao processo da área" },
+      { type: "imp", text: "Substituir campos de digitação por listas suspensas (destinatário, origem/processo)" },
+      { type: "imp", text: "Simplificar campos de granulometria (deixar tara e corte superior opcionais)" },
+      { type: "imp", text: "Visualizar as imagens anexadas diretamente na tela de consulta/edição" },
+      { type: "imp", text: 'Incluir campo de "Destino de Entrega"' }
+    ];
+
+    /* =========================================================================
+       ESTADO DA APLICAÇÃO
+       ========================================================================= */
+    function createEmptyForm() {
+      return {
+        nome: "",
+        perfilPreset: "",
+        perfilOutro: "",
+        formato: "", // "formulario" | "assistido"
+        modulos: ["navegacao"],
+
+        // Bloco 1 - Navegação
+        umuxAtende: 0,
+        umuxFacil: 0,
+        navPositivos: [],
+        navPositivoOutro: "",
+        navAtritos: [],
+        navAtritoOutro: "",
+
+        // Bloco 2 - Gestão de Análises
+        analisesSeq: 0,
+        analisesChips: [],
+        analisesObs: "",
+
+        // Bloco 3 - Atualização de Dados
+        dadosSeq: 0,
+        dadosAtritos: [],
+        dadosIdeal: "",
+
+        // Bloco 4 - RMIX
+        rmixSeq: 0,
+        rmixChips: [],
+        rmixObs: "",
+
+        // Bloco 5 - Auditoria de Sucatas
+        sucatasSeq: 0,
+        sucatasChips: [],
+        sucatasAtritoOutro: "",
+        sucatasObservacoes: "",
+        sucatasTarefaExterna: "",
+
+        // Final e Agendamento (30 min)
+        prioridadeUnica: "",
+        querConversa: "", // "nao" | "sim"
+        turnoPreferido: "", // "Manhã" | "Tarde"
+        datasSugeridas: [], // até 3 datas "YYYY-MM-DD"
+        contatoObs: ""
+      };
+    }
+
+    const today = new Date();
+    const state = {
+      mode: window.location.hash === "#admin" ? "admin" : "form",
+      stepIndex: 0,
+      submitted: false,
+      errorMsg: "",
+      authError: "",
+      authMode: "login", // "login" | "signup"
+      calYear: today.getFullYear(),
+      calMonth: today.getMonth(),
+      responses: [],
+      loadingAdmin: false,
+      form: createEmptyForm()
+    };
+
+    function getSteps() {
+      const steps = [{ id: "intro", label: "Boas-vindas e Perfil" }];
+      if (state.form.formato === "assistido") {
+        steps.push({ id: "assistido", label: "Agendar Conversa (30 min)" });
+        return steps;
+      }
+      steps.push({ id: "navegacao", label: "Navegação Geral" });
+      if (state.form.modulos.includes("analises")) steps.push({ id: "analises", label: "Gestão de Análises" });
+      if (state.form.modulos.includes("dados")) steps.push({ id: "dados", label: "Dados Laboratoriais" });
+      if (state.form.modulos.includes("rmix")) steps.push({ id: "rmix", label: "Formulação de RMIX" });
+      if (state.form.modulos.includes("sucatas")) steps.push({ id: "sucatas", label: "Auditoria de Sucatas" });
+      steps.push({ id: "final", label: "Priorização e Agenda" });
+      return steps;
+    }
+
+    function resolvedPerfil(f) {
+      if (f.perfilPreset === "Outro") return f.perfilOutro.trim() ? `Outro: ${f.perfilOutro.trim()}` : "";
+      return f.perfilPreset;
+    }
+
+    /* =========================================================================
+       PERSISTÊNCIA (FIREBASE + FALLBACK LOCAL)
+       ========================================================================= */
+    async function saveResponse(payload) {
+      const record = {
+        ...payload,
+        perfilFinal: resolvedPerfil(payload),
+        nomeExibicao: payload.nome.trim() || "Anônimo",
+        createdAt: new Date().toISOString(),
+        sessionStatus: (payload.formato === "assistido" || payload.querConversa === "sim") ? "Pendente" : "Não solicitada"
+      };
+
+      if (HAS_FIREBASE && fbDb) {
+        const ref = fbModules.collection(fbDb, "respostas");
+        await fbModules.addDoc(ref, record);
+      } else {
+        const list = loadLocalResponses();
+        record.id = "loc_" + Date.now();
+        list.unshift(record);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+      }
+    }
+
+    function loadLocalResponses() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    async function fetchAllResponses() {
+      state.loadingAdmin = true;
+      render();
+      try {
+        if (HAS_FIREBASE && fbDb) {
+          const q = fbModules.query(fbModules.collection(fbDb, "respostas"), fbModules.orderBy("createdAt", "desc"));
+          const snap = await fbModules.getDocs(q);
+          state.responses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } else {
+          state.responses = loadLocalResponses();
+        }
+      } catch (e) {
+        console.error(e);
+        state.authError = "Não foi possível carregar as respostas. Verifique as regras do Firestore.";
+      }
+      state.loadingAdmin = false;
+      render();
+    }
+
+    async function updateSessionStatus(id, newStatus) {
+      if (HAS_FIREBASE && fbDb) {
+        await fbModules.updateDoc(fbModules.doc(fbDb, "respostas", id), { sessionStatus: newStatus });
+      } else {
+        const list = loadLocalResponses().map(r => r.id === id ? { ...r, sessionStatus: newStatus } : r);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+      }
+      state.responses = state.responses.map(r => r.id === id ? { ...r, sessionStatus: newStatus } : r);
+      render();
+    }
+
+    /* =========================================================================
+       CALENDÁRIO INTERATIVO (ATÉ 3 DATAS)
+       ========================================================================= */
+    function formatDateBR(iso) {
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function renderCalendarHTML() {
+      const year = state.calYear;
+      const month = state.calMonth;
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const startWeekday = firstDay.getDay(); // 0=Dom
+      const monthTitle = firstDay.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+      const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      let daysHTML = "";
+      for (let i = 0; i < startWeekday; i++) daysHTML += `<span></span>`;
+
+      for (let d = 1; d <= lastDay.getDate(); d++) {
+        const dt = new Date(year, month, d);
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
+        const isPast = dt < todayMidnight;
+        const isSelected = state.form.datasSugeridas.includes(iso);
+        const isToday = dt.getTime() === todayMidnight.getTime();
+        const maxReached = !isSelected && state.form.datasSugeridas.length >= 3;
+        const disabled = isPast || isWeekend || maxReached;
+
+        daysHTML += `
+          <button type="button"
+            class="cal-day ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}"
+            data-cal-date="${iso}"
+            ${disabled ? "disabled" : ""}
+            title="${isWeekend ? "Fim de semana" : formatDateBR(iso)}"
+          >${d}</button>`;
+      }
+
+      const pills = state.form.datasSugeridas.length
+        ? state.form.datasSugeridas.map(iso => `
+            <span class="date-pill">
+              ${formatDateBR(iso)}
+              <button type="button" data-remove-date="${iso}" aria-label="Remover data">×</button>
+            </span>`).join("")
+        : `<span style="color:var(--ink-3)">Nenhuma data selecionada ainda (selecione até 3 dias úteis).</span>`;
+
+      return `
+        <div class="cal-box">
+          <div class="cal-header">
+            <div class="cal-month">${monthTitle}</div>
+            <div class="cal-nav">
+              <button type="button" data-cal-nav="-1" aria-label="Mês anterior">‹</button>
+              <button type="button" data-cal-nav="1" aria-label="Próximo mês">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="cal-days">${daysHTML}</div>
+          <div class="cal-selected-list">
+            <strong>Datas sugeridas (${state.form.datasSugeridas.length}/3):</strong>
+            ${pills}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       HELPERS DE COMPONENTES
+       ========================================================================= */
+    function escapeHTML(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderScale(field, value, leftLabel, rightLabel) {
+      return `
+        <div class="scale-row">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <button type="button" class="scale-btn ${value === n ? "selected" : ""}" data-scale-field="${field}" data-scale-val="${n}">${n}</button>
+          `).join("")}
+        </div>
+        <div class="scale-anchors"><span>1 · ${leftLabel}</span><span>5 · ${rightLabel}</span></div>
+      `;
+    }
+
+    function renderChips(field, options, selectedArr, typed = false) {
+      return `
+        <div class="chips">
+          ${options.map(opt => {
+            const text = typed ? opt.text : opt;
+            const active = selectedArr.includes(text);
+            const dot = typed ? `<span class="chip-dot ${opt.type}"></span>` : "";
+            return `<button type="button" class="chip ${active ? "selected" : ""}" data-chip-field="${field}" data-chip-val="${escapeHTML(text)}">${dot}<span>${escapeHTML(text)}</span></button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       RENDERIZAÇÃO DAS ETAPAS DO FORMULÁRIO
+       ========================================================================= */
+    function renderRail() {
+      const ul = document.getElementById("rail-steps");
+      const btn = document.getElementById("btn-toggle-admin");
+      if (state.mode === "admin") {
+        btn.textContent = "← Voltar ao Formulário";
+        ul.innerHTML = `<li class="rail-step active"><span class="rail-dot">★</span><span>Painel da Editora</span></li>`;
+        return;
+      }
+      btn.textContent = "🔒 Área da Editora";
+      const steps = getSteps();
+      ul.innerHTML = steps.map((s, idx) => {
+        const cls = state.submitted || idx < state.stepIndex ? "done" : (idx === state.stepIndex ? "active" : "");
+        const dot = state.submitted || idx < state.stepIndex ? "✓" : (idx + 1);
+        return `<li class="rail-step ${cls}" data-jump-step="${idx}"><span class="rail-dot">${dot}</span><span>${s.label}</span></li>`;
+      }).join("");
+    }
+
+    function renderFormStep() {
+      const main = document.getElementById("main-area");
+      main.classList.remove("wide");
+
+      if (state.submitted) {
+        const f = state.form;
+        const pediuAgenda = f.formato === "assistido" || f.querConversa === "sim";
+        main.innerHTML = `
+          <div class="card">
+            <div class="eyebrow">✓ Resposta registrada</div>
+            <h1>Obrigado pelo seu feedback!</h1>
+            <p class="lead">Suas percepções vão orientar diretamente as próximas evoluções da Plataforma V1 da ArcelorMittal.</p>
+            ${pediuAgenda ? `
+              <div class="alert alert-ok">
+                <strong>Conversa de 30 min solicitada:</strong>
+                ${f.datasSugeridas.length ? `Datas sugeridas: ${f.datasSugeridas.map(formatDateBR).join(", ")}.` : "Entraremos em contato para alinhar o melhor horário."}
+                ${f.turnoPreferido ? ` Turno preferido: ${f.turnoPreferido}.` : ""}
+              </div>` : ""}
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" id="btn-new-response">Enviar nova resposta</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const steps = getSteps();
+      const step = steps[state.stepIndex] || steps[0];
+      const pct = Math.round(((state.stepIndex + 1) / steps.length) * 100);
+      const f = state.form;
+      let content = "";
+
+      if (step.id === "intro") {
+        content = `
+          <div class="eyebrow">Escuta UX · Plataforma V1</div>
+          <h1>Avaliação Rápida da Plataforma (V1)</h1>
+          <p class="lead">Queremos ouvir você para validar o que já funciona bem e priorizar as próximas melhorias de interface e fluxo. Você responde apenas sobre os módulos que utiliza — ou pode agendar um bate-papo assistido de 30 minutos.</p>
+
+          <div class="q-block">
+            <div class="q-title">1. Seu nome e área/perfil</div>
+            <div class="q-help">Seu nome é opcional (você pode responder de forma anônima). Apenas a área/perfil é obrigatória para segmentarmos as melhorias.</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="inp-nome">Seu nome <span class="opt-tag">Opcional · Anonimato</span></label>
+                <input id="inp-nome" type="text" data-bind="nome" value="${escapeHTML(f.nome)}" placeholder="Deixe em branco para envio anônimo" />
+              </div>
+              <div>
+                <label class="field-label">Área / Perfil <span class="req">*</span></label>
+                <div class="chips" style="margin-top:0">
+                  ${PERFIS_PRESET.map(p => `
+                    <button type="button" class="chip ${f.perfilPreset === p ? "selected" : ""}" data-perfil="${p}">${p}</button>
+                  `).join("")}
+                </div>
+                ${f.perfilPreset === "Outro" ? `
+                  <input class="mt-3" type="text" data-bind="perfilOutro" value="${escapeHTML(f.perfilOutro)}" placeholder="Especifique sua área ou perfil..." />
+                ` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">2. Como você prefere compartilhar seu feedback?<span class="req">*</span></div>
+            <div class="choice-grid mt-3">
+              <button type="button" class="choice-card ${f.formato === "formulario" ? "selected" : ""}" data-formato="formulario">
+                <div class="choice-card-title">Responder por aqui agora</div>
+                <div class="choice-card-desc">Cerca de 10 min · perguntas objetivas apenas dos módulos que você usa.</div>
+              </button>
+              <button type="button" class="choice-card ${f.formato === "assistido" ? "selected" : ""}" data-formato="assistido">
+                <div class="choice-card-title">Prefiro preenchimento assistido</div>
+                <div class="choice-card-desc">Bate-papo rápido de 30 min com o time de Design para mostrar direto na tela.</div>
+              </button>
+            </div>
+          </div>
+
+          ${f.formato !== "assistido" ? `
+            <div class="q-block">
+              <div class="q-title">3. Quais módulos da plataforma você utiliza ou já testou na V1?<span class="req">*</span></div>
+              <div class="q-help">Você verá apenas os blocos correspondentes aos módulos marcados.</div>
+              <div class="chips">
+                ${MODULES.map(m => {
+                  const sel = f.modulos.includes(m.id);
+                  return `<button type="button" class="chip ${sel ? "selected" : ""}" data-modulo="${m.id}" ${m.locked ? "disabled" : ""}>${sel ? "✓ " : ""}${m.label}${m.locked ? " (padrão)" : ""}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      if (step.id === "assistido") {
+        content = `
+          <div class="eyebrow">Preenchimento Assistido · 30 min</div>
+          <h2>Vamos agendar sua conversa com o time de UX</h2>
+          <p class="lead">Escolha até 3 opções de datas no calendário abaixo para marcarmos um bate-papo de 30 minutos e percorrermos a plataforma juntos.</p>
+
+          <div class="q-block">
+            <div class="q-title">Calendário — Sugira até 3 opções de datas<span class="req">*</span></div>
+            ${renderCalendarHTML()}
+          </div>
+
+          <div class="q-block">
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Turno preferido</label>
+                <div class="chips" style="margin-top:0">
+                  ${["Manhã", "Tarde"].map(t => `
+                    <button type="button" class="chip ${f.turnoPreferido === t ? "selected" : ""}" data-turno="${t}">${t}</button>
+                  `).join("")}
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Contato ou observação (opcional)</label>
+                <input type="text" data-bind="contatoObs" value="${escapeHTML(f.contatoObs)}" placeholder="Ex.: Melhor após 14h / chamar no Teams ou e-mail..." />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step.id === "navegacao") {
+        content = `
+          <div class="eyebrow">Bloco 1 · Todos os perfis</div>
+          <h2>Visão Geral e Navegação da Plataforma</h2>
+          <p class="lead">Sobre sua experiência geral navegando e encontrando informações no sistema.</p>
+
+          <div class="q-block">
+            <div class="q-title">4. Avalie as duas afirmações abaixo sobre a plataforma atual (V1)<span class="req">*</span></div>
+            <label class="field-label mt-3">As funcionalidades atuais atendem às necessidades do meu trabalho.</label>
+            ${renderScale("umuxAtende", f.umuxAtende, "Discordo totalmente", "Concordo totalmente")}
+            <label class="field-label mt-5">A plataforma é fácil de usar no dia a dia.</label>
+            ${renderScale("umuxFacil", f.umuxFacil, "Discordo totalmente", "Concordo totalmente")}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">5. O que mais funciona bem hoje na navegação e no visual da plataforma?</div>
+            <div class="q-help">Opcional · marque quantas opções desejar.</div>
+            ${renderChips("navPositivos", Q5_OPTIONS, f.navPositivos)}
+            <input class="mt-4" type="text" data-bind="navPositivoOutro" value="${escapeHTML(f.navPositivoOutro)}" placeholder="Outro ponto positivo (opcional)..." />
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">6. Você sentiu algum atrito na navegação geral?</div>
+            <div class="q-help">Opcional · marque quantas opções desejar.</div>
+            ${renderChips("navAtritos", Q6_OPTIONS, f.navAtritos)}
+            <input class="mt-4" type="text" data-bind="navAtritoOutro" value="${escapeHTML(f.navAtritoOutro)}" placeholder="Outro ponto de atrito (opcional)..." />
+          </div>
+        `;
+      }
+
+      if (step.id === "analises") {
+        const low = f.analisesSeq > 0 && f.analisesSeq <= 3;
+        content = `
+          <div class="eyebrow">Bloco 2 · Módulo Condicional</div>
+          <h2>Gestão de Análises</h2>
+          <p class="lead">Sobre consulta, leitura e acompanhamento dos dados analíticos.</p>
+
+          <div class="q-block">
+            <div class="q-title">7. De 1 a 5, quão fácil é consultar e interpretar os dados em Gestão de Análises?<span class="req">*</span></div>
+            ${renderScale("analisesSeq", f.analisesSeq, "Muito difícil / confuso", "Muito fácil e claro")}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">8. O que está bom e o que precisa evoluir neste módulo?</div>
+            <div class="q-help">Verde = ponto positivo · Amarelo = oportunidade de melhoria.</div>
+            ${renderChips("analisesChips", Q8_OPTIONS, f.analisesChips, true)}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">9. Quer detalhar algum ponto ou sugerir uma melhoria para Gestão de Análises?</div>
+            <div class="${low ? "low-score-highlight" : ""}">
+              ${low ? `<span class="low-score-badge">Como sua nota foi ${f.analisesSeq}, seu comentário ajuda muito a priorizarmos esse ajuste!</span>` : ""}
+              <textarea data-bind="analisesObs" placeholder="Descreva brevemente (opcional)...">${escapeHTML(f.analisesObs)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step.id === "dados") {
+        const low = f.dadosSeq > 0 && f.dadosSeq <= 3;
+        content = `
+          <div class="eyebrow">Bloco 3 · Módulo Condicional</div>
+          <h2>Atualização de Dados Laboratoriais</h2>
+          <p class="lead">Sobre a entrada manual ou importação de arquivos (CSV) de resultados laboratoriais.</p>
+
+          <div class="q-block">
+            <div class="q-title">10. De 1 a 5, quão fácil e ágil é inserir ou atualizar dados laboratoriais hoje?<span class="req">*</span></div>
+            ${renderScale("dadosSeq", f.dadosSeq, "Muito trabalhoso / demorado", "Muito rápido e fluido")}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">11. Onde você percebe maior perda de tempo ou atrito neste fluxo?</div>
+            ${renderChips("dadosAtritos", Q11_OPTIONS, f.dadosAtritos)}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">12. Como seria o cenário ideal para você atualizar esses dados no dia a dia?</div>
+            <div class="${low ? "low-score-highlight" : ""}">
+              ${low ? `<span class="low-score-badge">Sua visão do cenário ideal vai guiar a remodelação desta página.</span>` : ""}
+              <textarea data-bind="dadosIdeal" placeholder="Ex.: Subir direto do relatório do laboratório sem ajustar colunas...">${escapeHTML(f.dadosIdeal)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step.id === "rmix") {
+        const low = f.rmixSeq > 0 && f.rmixSeq <= 3;
+        content = `
+          <div class="eyebrow">Bloco 4 · Módulo Condicional</div>
+          <h2>Formulação de RMIX</h2>
+          <p class="lead">Sobre a simulação de receitas, restrições químicas e tomada de decisão no RMIX.</p>
+
+          <div class="q-block">
+            <div class="q-title">13. De 1 a 5, quão fácil é configurar e analisar uma simulação no RMIX?<span class="req">*</span></div>
+            ${renderScale("rmixSeq", f.rmixSeq, "Muito difícil", "Muito fácil")}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">14. Sobre a experiência de uso do RMIX na V1, marque o que se aplica:</div>
+            <div class="q-help">Verde = ponto positivo · Amarelo = oportunidade de melhoria.</div>
+            ${renderChips("rmixChips", Q14_OPTIONS, f.rmixChips, true)}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">15. Algum ajuste de tela ou fluxo que tornaria o uso do RMIX mais confiável para você?</div>
+            <div class="${low ? "low-score-highlight" : ""}">
+              ${low ? `<span class="low-score-badge">Conte brevemente o que mais trava ou gera dúvida na simulação.</span>` : ""}
+              <textarea data-bind="rmixObs" placeholder="Descreva brevemente (opcional)...">${escapeHTML(f.rmixObs)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step.id === "sucatas") {
+        const low = f.sucatasSeq > 0 && f.sucatasSeq <= 3;
+        content = `
+          <div class="eyebrow">Bloco 5 · Módulo Condicional</div>
+          <h2>Auditoria de Sucatas</h2>
+          <p class="lead">Sobre o registro, consulta, edição e liberação de lotes de sucatas.</p>
+
+          <div class="q-block">
+            <div class="q-title">16. De 1 a 5, quão fluido é registrar e auditar sucatas no dia a dia?<span class="req">*</span></div>
+            ${renderScale("sucatasSeq", f.sucatasSeq, "Muito travado", "Muito fluido")}
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">17. Quais pontos mais impactam a rotina em Auditoria de Sucatas hoje?</div>
+            <div class="q-help">Verde = ponto positivo · Amarelo = oportunidade de melhoria.</div>
+            ${renderChips("sucatasChips", Q17_OPTIONS, f.sucatasChips, true)}
+            <input class="mt-4" type="text" data-bind="sucatasAtritoOutro" value="${escapeHTML(f.sucatasAtritoOutro)}" placeholder="Outro ponto de atrito (opcional)..." />
+            <div class="${low ? "low-score-highlight" : "mt-3"}">
+              ${low ? `<span class="low-score-badge">Como sua nota foi ${f.sucatasSeq}, aproveite para detalhar o que mais impacta sua rotina:</span>` : ""}
+              <label class="field-label">Observações / detalhamento (opcional)</label>
+              <textarea data-bind="sucatasObservacoes" placeholder="Detalhe algum ponto acima ou deixe observações adicionais...">${escapeHTML(f.sucatasObservacoes)}</textarea>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">18. Existe alguma tarefa que você ainda precisa fazer fora do sistema nesse processo? Qual?</div>
+            <div class="q-help">Opcional · resposta curta.</div>
+            <input type="text" data-bind="sucatasTarefaExterna" value="${escapeHTML(f.sucatasTarefaExterna)}" placeholder="Ex.: Conferir fotos em pasta externa ou anotar destino em planilha..." />
+          </div>
+        `;
+      }
+
+      if (step.id === "final") {
+        content = `
+          <div class="eyebrow">Etapa Final</div>
+          <h2>Priorização e Opção de Conversa</h2>
+          <p class="lead">Últimas perguntas para fecharmos o mapeamento.</p>
+
+          <div class="q-block">
+            <div class="q-title">19. Se pudéssemos entregar UMA única melhoria de usabilidade primeiro para facilitar sua rotina, qual seria?<span class="req">*</span></div>
+            <input type="text" data-bind="prioridadeUnica" value="${escapeHTML(f.prioridadeUnica)}" placeholder="Ex.: Visualizar fotos direto na tela de edição de sucatas..." />
+          </div>
+
+          <div class="q-block">
+            <div class="q-title">20. Gostaria de agendar uma conversa rápida (30 min) com o time de UX para mostrar algum ponto na tela?<span class="req">*</span></div>
+            <div class="choice-grid mt-3">
+              <button type="button" class="choice-card ${f.querConversa === "nao" ? "selected" : ""}" data-conversa="nao">
+                <div class="choice-card-title">Não precisa</div>
+                <div class="choice-card-desc">Meu feedback por aqui já está completo.</div>
+              </button>
+              <button type="button" class="choice-card ${f.querConversa === "sim" ? "selected" : ""}" data-conversa="sim">
+                <div class="choice-card-title">Sim, vamos marcar um horário</div>
+                <div class="choice-card-desc">Escolha até 3 opções de datas abaixo para alinharmos a agenda.</div>
+              </button>
+            </div>
+
+            ${f.querConversa === "sim" ? `
+              <div class="mt-5">
+                <label class="field-label">Calendário — Sugira até 3 opções de datas</label>
+                ${renderCalendarHTML()}
+              </div>
+              <div class="grid-2 mt-4">
+                <div>
+                  <label class="field-label">Turno preferido</label>
+                  <div class="chips" style="margin-top:0">
+                    ${["Manhã", "Tarde"].map(t => `
+                      <button type="button" class="chip ${f.turnoPreferido === t ? "selected" : ""}" data-turno="${t}">${t}</button>
+                    `).join("")}
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">Observação ou contato (opcional)</label>
+                  <input type="text" data-bind="contatoObs" value="${escapeHTML(f.contatoObs)}" placeholder="Ex.: Melhor após 14h / chamar no Teams..." />
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const isLast = state.stepIndex === steps.length - 1;
+      main.innerHTML = `
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="card">
+          ${state.errorMsg ? `<div class="alert alert-error">${escapeHTML(state.errorMsg)}</div>` : ""}
+          ${content}
+          <div class="actions">
+            ${state.stepIndex > 0 ? `<button type="button" class="btn btn-secondary" id="btn-prev">← Voltar</button>` : `<span></span>`}
+            <button type="button" class="btn btn-primary" id="btn-next">${isLast ? "Enviar Feedback ✓" : "Continuar →"}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       VALIDAÇÃO POR ETAPA
+       ========================================================================= */
+    function validateCurrentStep() {
+      const steps = getSteps();
+      const step = steps[state.stepIndex];
+      const f = state.form;
+      state.errorMsg = "";
+
+      if (step.id === "intro") {
+        if (!resolvedPerfil(f)) {
+          state.errorMsg = "Selecione sua Área / Perfil (se escolher 'Outro', informe o texto no campo).";
+          return false;
+        }
+        if (!f.formato) {
+          state.errorMsg = "Escolha como prefere compartilhar seu feedback (formulário ou preenchimento assistido).";
+          return false;
+        }
+      }
+      if (step.id === "assistido" && f.datasSugeridas.length === 0) {
+        state.errorMsg = "Selecione ao menos 1 opção de data no calendário (até 3 datas).";
+        return false;
+      }
+      if (step.id === "navegacao" && (!f.umuxAtende || !f.umuxFacil)) {
+        state.errorMsg = "Avalie as duas afirmações da pergunta 4 (escala de 1 a 5).";
+        return false;
+      }
+      if (step.id === "analises" && !f.analisesSeq) {
+        state.errorMsg = "Informe a nota de 1 a 5 para Gestão de Análises.";
+        return false;
+      }
+      if (step.id === "dados" && !f.dadosSeq) {
+        state.errorMsg = "Informe a nota de 1 a 5 para Atualização de Dados Laboratoriais.";
+        return false;
+      }
+      if (step.id === "rmix" && !f.rmixSeq) {
+        state.errorMsg = "Informe a nota de 1 a 5 para Formulação de RMIX.";
+        return false;
+      }
+      if (step.id === "sucatas" && !f.sucatasSeq) {
+        state.errorMsg = "Informe a nota de 1 a 5 para Auditoria de Sucatas.";
+        return false;
+      }
+      if (step.id === "final") {
+        if (!f.prioridadeUnica.trim()) {
+          state.errorMsg = "Responda à pergunta 19 (qual seria a melhoria prioritária nº 1).";
+          return false;
+        }
+        if (!f.querConversa) {
+          state.errorMsg = "Informe se gostaria de agendar uma conversa de 30 min com o time de UX.";
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /* =========================================================================
+       PAINEL DA EDITORA (RESTRITO A camille.frota@optimatech.com.br)
+       ========================================================================= */
+    function renderAdminAuth() {
+      const main = document.getElementById("main-area");
+      main.classList.remove("wide");
+      const isSignup = state.authMode === "signup";
+      main.innerHTML = `
+        <div class="card auth-card">
+          <div class="eyebrow">🔒 Acesso Restrito</div>
+          <h2>Área da Editora</h2>
+          <p class="lead">Painel exclusivo para <strong>${ADMIN_EMAIL}</strong> visualizar respostas, acompanhar sessões de 30 min e exportar relatórios.</p>
+
+          ${!HAS_FIREBASE ? `
+            <div class="alert alert-warn">
+              <strong>Modo Local ativo:</strong> As chaves do Firebase ainda não foram preenchidas em <code>FIREBASE_CONFIG</code>. Você pode entrar abaixo para testar o dashboard localmente agora mesmo.
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;justify-content:center" id="btn-local-login">
+              Entrar no Modo Local como Editora
+            </button>
+          ` : `
+            ${state.authError ? `<div class="alert alert-error">${escapeHTML(state.authError)}</div>` : ""}
+            <button type="button" class="btn btn-secondary" style="width:100%;justify-content:center" id="btn-google-login">
+              Entrar com Google Workspace
+            </button>
+            <div class="divider">ou e-mail e senha</div>
+            <label class="field-label">E-mail autorizado</label>
+            <input type="email" id="auth-email" value="${ADMIN_EMAIL}" />
+            <label class="field-label mt-3">Senha</label>
+            <input type="password" id="auth-pass" placeholder="Mínimo 6 caracteres" />
+            <button type="button" class="btn btn-primary mt-4" style="width:100%;justify-content:center" id="btn-email-auth">
+              ${isSignup ? "Criar Conta da Editora" : "Entrar com E-mail e Senha"}
+            </button>
+            <div class="mt-3" style="text-align:center;font-size:13px">
+              <a href="#" id="toggle-auth-mode" style="color:var(--focus);font-weight:600">
+                ${isSignup ? "Já tenho conta · Entrar" : "Primeiro acesso? Criar conta com este e-mail"}
+              </a>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function avg(arr) {
+      const nums = arr.filter(n => Number(n) > 0);
+      if (!nums.length) return "—";
+      return (nums.reduce((a, b) => a + Number(b), 0) / nums.length).toFixed(1);
+    }
+
+    function countFreq(lists) {
+      const map = {};
+      lists.flat().filter(Boolean).forEach(item => { map[item] = (map[item] || 0) + 1; });
+      return Object.entries(map).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderAdminDashboard() {
+      const main = document.getElementById("main-area");
+      main.classList.add("wide");
+      const list = state.responses;
+      const total = list.length;
+      const formResps = list.filter(r => r.formato === "formulario");
+      const sessions = list.filter(r => r.formato === "assistido" || r.querConversa === "sim");
+
+      // UMUX-Lite score (0-100 aproximado: ((atende + facil - 2) / 8) * 100)
+      const umuxScores = formResps
+        .filter(r => r.umuxAtende && r.umuxFacil)
+        .map(r => ((r.umuxAtende + r.umuxFacil - 2) / 8) * 100);
+      const umuxAvg = umuxScores.length ? Math.round(umuxScores.reduce((a, b) => a + b, 0) / umuxScores.length) : "—";
+
+      const seqData = [
+        { name: "Gestão de Análises", avg: avg(formResps.map(r => r.analisesSeq)) },
+        { name: "Dados Laboratoriais", avg: avg(formResps.map(r => r.dadosSeq)) },
+        { name: "Formulação de RMIX", avg: avg(formResps.map(r => r.rmixSeq)) },
+        { name: "Auditoria de Sucatas", avg: avg(formResps.map(r => r.sucatasSeq)) }
+      ];
+
+      const topPos = countFreq(formResps.map(r => [...(r.navPositivos || []), r.navPositivoOutro].filter(Boolean))).slice(0, 6);
+      const topImp = countFreq(formResps.map(r => [
+        ...(r.navAtritos || []), r.navAtritoOutro,
+        ...(r.dadosAtritos || []),
+        ...(r.sucatasChips || []), r.sucatasAtritoOutro,
+        ...(r.analisesChips || []), ...(r.rmixChips || [])
+      ].filter(Boolean))).slice(0, 8);
+
+      main.innerHTML = `
+        <div class="toolbar no-print">
+          <div>
+            <div class="eyebrow">Painel da Editora · ${ADMIN_EMAIL}</div>
+            <h1>Dashboard de Usabilidade V1</h1>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-seed-demo">+ Dados [DEMO]</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-csv">Exportar CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-md">Relatório .MD</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-json">JSON</button>
+            <button type="button" class="btn btn-dark btn-sm" id="btn-print-pdf">Imprimir / PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-logout">Sair</button>
+          </div>
+        </div>
+
+        ${!HAS_FIREBASE ? `<div class="alert alert-warn no-print">Exibindo dados salvos neste navegador (Modo Local). Configure <code>FIREBASE_CONFIG</code> antes de enviar o link ao cliente.</div>` : ""}
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Total de Respostas</div><div class="kpi-value">${total}</div><div class="kpi-sub">${formResps.length} formulários · ${list.filter(r => r.formato === "assistido").length} assistidos diretos</div></div>
+          <div class="kpi"><div class="kpi-label">UMUX-Lite (0–100)</div><div class="kpi-value">${umuxAvg}</div><div class="kpi-sub">Utilidade + Facilidade geral</div></div>
+          <div class="kpi"><div class="kpi-label">Conversas (30 min)</div><div class="kpi-value">${sessions.length}</div><div class="kpi-sub">${sessions.filter(s => s.sessionStatus === "Pendente").length} pendentes de agenda</div></div>
+          <div class="kpi"><div class="kpi-label">Perfis respondentes</div><div class="kpi-value">${new Set(list.map(r => r.perfilFinal)).size}</div><div class="kpi-sub">Segmentos distintos</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Média SEQ por Módulo (1 a 5)</h3>
+            <p class="q-help">Quanto maior a barra, mais fluido o uso percebido.</p>
+            <div class="mt-4">
+              ${seqData.map(m => {
+                const pct = m.avg === "—" ? 0 : (Number(m.avg) / 5) * 100;
+                return `
+                  <div class="bar-row">
+                    <span>${m.name}</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                    <strong>${m.avg}/5</strong>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Destaques Mais Citados</h3>
+            <p class="q-help">Principais pontos positivos e oportunidades mapeadas.</p>
+            <div class="mt-3">
+              <strong style="font-size:13px;color:var(--ok)">Pontos positivos (Navegação)</strong>
+              <ul style="margin:6px 0 14px 18px;font-size:13px">
+                ${topPos.length ? topPos.map(([k, v]) => `<li>${escapeHTML(k)} <strong>(${v})</strong></li>`).join("") : "<li>Sem dados ainda</li>"}
+              </ul>
+              <strong style="font-size:13px;color:var(--danger)">Pontos de atenção e melhorias</strong>
+              <ul style="margin:6px 0 0 18px;font-size:13px">
+                ${topImp.length ? topImp.map(([k, v]) => `<li>${escapeHTML(k)} <strong>(${v})</strong></li>`).join("") : "<li>Sem dados ainda</li>"}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-5">
+          <h3>Fila de Conversas Assistidas / UX (30 min)</h3>
+          ${sessions.length ? `
+            <table>
+              <thead><tr><th>Pessoa / Perfil</th><th>Origem</th><th>Datas sugeridas</th><th>Turno / Contato</th><th>Status</th></tr></thead>
+              <tbody>
+                ${sessions.map(s => `
+                  <tr>
+                    <td><strong>${escapeHTML(s.nomeExibicao)}</strong><br><span style="color:var(--ink-2)">${escapeHTML(s.perfilFinal)}</span></td>
+                    <td>${s.formato === "assistido" ? "Preenchimento assistido" : "Após formulário"}</td>
+                    <td>${(s.datasSugeridas || []).map(formatDateBR).join(", ") || "—"}</td>
+                    <td>${escapeHTML(s.turnoPreferido || "—")}<br><span style="color:var(--ink-2)">${escapeHTML(s.contatoObs || "")}</span></td>
+                    <td>
+                      <select data-status-id="${s.id}" style="padding:5px 8px;font-size:12px">
+                        ${["Pendente", "Agendada", "Concluída"].map(st => `<option ${s.sessionStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                      </select>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          ` : `<p class="q-help mt-3">Nenhuma sessão solicitada ainda.</p>`}
+        </div>
+
+        <div class="card mt-5">
+          <h3>Respostas Individuais (${total})</h3>
+          ${total ? `
+            <table>
+              <thead><tr><th>Data</th><th>Pessoa / Perfil</th><th>UMUX</th><th>SEQ Módulos</th><th>Prioridade Nº 1 & Observações</th></tr></thead>
+              <tbody>
+                ${list.map(r => `
+                  <tr>
+                    <td>${new Date(r.createdAt).toLocaleDateString("pt-BR")}</td>
+                    <td><strong>${escapeHTML(r.nomeExibicao)}</strong><br><span style="color:var(--ink-2)">${escapeHTML(r.perfilFinal)}</span></td>
+                    <td>${r.formato === "assistido" ? "<span class='badge badge-info'>Assistido</span>" : `Atende: ${r.umuxAtende || "-"}<br>Fácil: ${r.umuxFacil || "-"}`}</td>
+                    <td>
+                      ${r.analisesSeq ? `Análises: ${r.analisesSeq}<br>` : ""}
+                      ${r.dadosSeq ? `Dados: ${r.dadosSeq}<br>` : ""}
+                      ${r.rmixSeq ? `RMIX: ${r.rmixSeq}<br>` : ""}
+                      ${r.sucatasSeq ? `Sucatas: ${r.sucatasSeq}` : ""}
+                    </td>
+                    <td>
+                      ${r.prioridadeUnica ? `<strong>Prioridade:</strong> ${escapeHTML(r.prioridadeUnica)}<br>` : ""}
+                      ${r.sucatasObservacoes ? `<strong>Obs. Sucatas:</strong> ${escapeHTML(r.sucatasObservacoes)}<br>` : ""}
+                      ${r.sucatasTarefaExterna ? `<strong>Tarefa fora do sistema:</strong> ${escapeHTML(r.sucatasTarefaExterna)}<br>` : ""}
+                      ${r.dadosIdeal ? `<strong>Dados ideal:</strong> ${escapeHTML(r.dadosIdeal)}<br>` : ""}
+                      ${r.rmixObs ? `<strong>RMIX:</strong> ${escapeHTML(r.rmixObs)}` : ""}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          ` : `<p class="q-help mt-3">Nenhuma resposta registrada ainda. Clique em "+ Dados [DEMO]" acima para simular.</p>`}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       EXPORTAÇÃO (CSV, MARKDOWN, JSON) E DADOS DEMO
+       ========================================================================= */
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const headers = ["Data", "Nome", "Perfil", "Formato", "UMUX_Atende", "UMUX_Facil", "Nav_Positivos", "Nav_Atritos", "SEQ_Analises", "SEQ_Dados", "SEQ_RMIX", "SEQ_Sucatas", "Sucatas_Obs", "Sucatas_Tarefa_Externa", "Prioridade_Unica", "Datas_Sugeridas", "Turno", "Status_Sessao"];
+      const rows = state.responses.map(r => [
+        r.createdAt, r.nomeExibicao, r.perfilFinal, r.formato, r.umuxAtende, r.umuxFacil,
+        [...(r.navPositivos || []), r.navPositivoOutro].filter(Boolean).join(" | "),
+        [...(r.navAtritos || []), r.navAtritoOutro].filter(Boolean).join(" | "),
+        r.analisesSeq, r.dadosSeq, r.rmixSeq, r.sucatasSeq,
+        r.sucatasObservacoes, r.sucatasTarefaExterna, r.prioridadeUnica,
+        (r.datasSugeridas || []).map(formatDateBR).join(" | "), r.turnoPreferido, r.sessionStatus
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
+      downloadFile("escuta-ux-arcelormittal.csv", "\uFEFF" + [headers.join(";"), ...rows].join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function exportMarkdown() {
+      const lines = [
+        `# Relatório Escuta UX — Plataforma V1 ArcelorMittal`,
+        `Gerado em: ${new Date().toLocaleString("pt-BR")} | Total de respostas: ${state.responses.length}\n`,
+        `## Prioridades nº 1 citadas`,
+        ...state.responses.filter(r => r.prioridadeUnica).map(r => `- **${r.nomeExibicao} (${r.perfilFinal}):** ${r.prioridadeUnica}`),
+        `\n## Sessões de 30 min solicitadas`,
+        ...state.responses.filter(r => r.formato === "assistido" || r.querConversa === "sim")
+          .map(r => `- **${r.nomeExibicao} (${r.perfilFinal})** — Datas: ${(r.datasSugeridas || []).map(formatDateBR).join(", ") || "A definir"} | Turno: ${r.turnoPreferido || "—"} | Status: ${r.sessionStatus}`)
+      ];
+      downloadFile("relatorio-ux-v1.md", lines.join("\n"), "text/markdown;charset=utf-8");
+    }
+
+    async function seedDemoData() {
+      const demo = [
+        {
+          ...createEmptyForm(),
+          nome: "[DEMO] Tacielly", perfilPreset: "Especialista", formato: "formulario",
+          modulos: ["navegacao", "analises", "dados", "rmix", "sucatas"],
+          umuxAtende: 4, umuxFacil: 4,
+          navPositivos: ["Clareza visual e organização das telas", "Facilidade de performar ações"],
+          navAtritos: ["Muitos passos/cliques para ações simples"],
+          analisesSeq: 4, dadosSeq: 2, dadosAtritos: ["Preparar ou formatar a planilha CSV antes de subir"],
+          dadosIdeal: "Subir o arquivo bruto do laboratório sem precisar editar colunas.",
+          rmixSeq: 4, rmixChips: ["Consigo simular cenários e visualizar os resultados com clareza"],
+          sucatasSeq: 3, sucatasChips: ["Visualizar as imagens anexadas diretamente na tela de consulta/edição"],
+          sucatasObservacoes: "Precisamos agilizar a conferência das fotos de lotes na tela de edição.",
+          sucatasTarefaExterna: "Baixar imagens separadamente para conferência.",
+          prioridadeUnica: "Remodelar importação de dados laboratoriais e fotos em sucatas.",
+          querConversa: "sim", turnoPreferido: "Tarde", datasSugeridas: ["2026-12-15", "2026-12-17"], contatoObs: "Chamar no Teams após 14h"
+        },
+        {
+          ...createEmptyForm(),
+          nome: "", perfilPreset: "Operador", formato: "assistido",
+          turnoPreferido: "Manhã", datasSugeridas: ["2026-12-16", "2026-12-18"], contatoObs: "Equipe UBC — preferimos mostrar a tela de registro ao vivo."
+        }
+      ];
+      for (const item of demo) await saveResponse(item);
+      await fetchAllResponses();
+    }
+
+    /* =========================================================================
+       RENDER PRINCIPAL E EVENTOS DELEGADOS
+       ========================================================================= */
+    function render() {
+      renderRail();
+      if (state.mode === "admin") {
+        if (!currentUser) renderAdminAuth();
+        else renderAdminDashboard();
+      } else {
+        renderFormStep();
+      }
+    }
+
+    document.getElementById("btn-toggle-admin").addEventListener("click", () => {
+      state.mode = state.mode === "admin" ? "form" : "admin";
+      window.location.hash = state.mode === "admin" ? "#admin" : "";
+      if (state.mode === "admin" && currentUser) fetchAllResponses();
+      else render();
+    });
+
+    document.getElementById("rail-steps").addEventListener("click", (e) => {
+      const li = e.target.closest("[data-jump-step]");
+      if (!li || state.mode !== "form" || state.submitted) return;
+      const target = Number(li.dataset.jumpStep);
+      if (target <= state.stepIndex) {
+        state.stepIndex = target;
+        state.errorMsg = "";
+        render();
+      }
+    });
+
+    document.getElementById("main-area").addEventListener("input", (e) => {
+      const el = e.target;
+      if (el.dataset.bind) state.form[el.dataset.bind] = el.value;
+    });
+
+    document.getElementById("main-area").addEventListener("change", (e) => {
+      const el = e.target;
+      if (el.dataset.statusId) updateSessionStatus(el.dataset.statusId, el.value);
+    });
+
+    document.getElementById("main-area").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button, a");
+      if (!btn) return;
+
+      // Perfil preset
+      if (btn.dataset.perfil) {
+        state.form.perfilPreset = btn.dataset.perfil;
+        render(); return;
+      }
+      // Formato
+      if (btn.dataset.formato) {
+        state.form.formato = btn.dataset.formato;
+        render(); return;
+      }
+      // Módulos
+      if (btn.dataset.modulo) {
+        const id = btn.dataset.modulo;
+        if (id === "navegacao") return;
+        const idx = state.form.modulos.indexOf(id);
+        if (idx >= 0) state.form.modulos.splice(idx, 1);
+        else state.form.modulos.push(id);
+        render(); return;
+      }
+      // Escala 1-5
+      if (btn.dataset.scaleField) {
+        state.form[btn.dataset.scaleField] = Number(btn.dataset.scaleVal);
+        render(); return;
+      }
+      // Chips múltiplos
+      if (btn.dataset.chipField) {
+        const arr = state.form[btn.dataset.chipField];
+        const val = btn.dataset.chipVal;
+        const idx = arr.indexOf(val);
+        if (idx >= 0) arr.splice(idx, 1);
+        else arr.push(val);
+        render(); return;
+      }
+      // Conversa final
+      if (btn.dataset.conversa) {
+        state.form.querConversa = btn.dataset.conversa;
+        render(); return;
+      }
+      // Turno
+      if (btn.dataset.turno) {
+        state.form.turnoPreferido = btn.dataset.turno;
+        render(); return;
+      }
+      // Calendário navegação
+      if (btn.dataset.calNav) {
+        const d = new Date(state.calYear, state.calMonth + Number(btn.dataset.calNav), 1);
+        state.calYear = d.getFullYear();
+        state.calMonth = d.getMonth();
+        render(); return;
+      }
+      // Calendário seleção de data
+      if (btn.dataset.calDate) {
+        const iso = btn.dataset.calDate;
+        const arr = state.form.datasSugeridas;
+        const idx = arr.indexOf(iso);
+        if (idx >= 0) arr.splice(idx, 1);
+        else if (arr.length < 3) arr.push(iso);
+        arr.sort();
+        render(); return;
+      }
+      if (btn.dataset.removeDate) {
+        state.form.datasSugeridas = state.form.datasSugeridas.filter(d => d !== btn.dataset.removeDate);
+        render(); return;
+      }
+
+      // Navegação do formulário
+      if (btn.id === "btn-prev") {
+        state.stepIndex = Math.max(0, state.stepIndex - 1);
+        state.errorMsg = "";
+        render(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      }
+      if (btn.id === "btn-next") {
+        if (!validateCurrentStep()) { render(); return; }
+        const steps = getSteps();
+        if (state.stepIndex < steps.length - 1) {
+          state.stepIndex++;
+          render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          btn.disabled = true; btn.textContent = "Enviando...";
+          await saveResponse(state.form);
+          state.submitted = true;
+          render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+      if (btn.id === "btn-new-response") {
+        state.form = createEmptyForm();
+        state.stepIndex = 0;
+        state.submitted = false;
+        render(); return;
+      }
+
+      // Auth local e Firebase
+      if (btn.id === "btn-local-login") {
+        currentUser = { email: ADMIN_EMAIL, local: true };
+        await fetchAllResponses(); return;
+      }
+      if (btn.id === "toggle-auth-mode") {
+        e.preventDefault();
+        state.authMode = state.authMode === "login" ? "signup" : "login";
+        state.authError = "";
+        render(); return;
+      }
+      if (btn.id === "btn-google-login") {
+        try {
+          const provider = new fbModules.GoogleAuthProvider();
+          const res = await fbModules.signInWithPopup(fbAuth, provider);
+          if (res.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+            await fbModules.signOut(fbAuth);
+            state.authError = `Acesso negado. Apenas ${ADMIN_EMAIL} tem permissão de editora.`;
+            render(); return;
+          }
+          currentUser = res.user;
+          await fetchAllResponses();
+        } catch (err) {
+          state.authError = "Erro no login Google: verifique se o domínio está em Authorized Domains no Firebase.";
+          render();
+        }
+        return;
+      }
+      if (btn.id === "btn-email-auth") {
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const pass = document.getElementById("auth-pass").value;
+        if (email !== ADMIN_EMAIL) {
+          state.authError = `Apenas o e-mail ${ADMIN_EMAIL} é autorizado.`;
+          render(); return;
+        }
+        try {
+          const fn = state.authMode === "signup"
+            ? fbModules.createUserWithEmailAndPassword
+            : fbModules.signInWithEmailAndPassword;
+          const res = await fn(fbAuth, email, pass);
+          currentUser = res.user;
+          await fetchAllResponses();
+        } catch (err) {
+          state.authError = "Não foi possível autenticar. Verifique a senha (mín. 6 caracteres) ou alterne entre Entrar / Criar conta.";
+          render();
+        }
+        return;
+      }
+
+      // Ações do Dashboard
+      if (btn.id === "btn-logout") {
+        if (HAS_FIREBASE && fbAuth) await fbModules.signOut(fbAuth);
+        currentUser = null;
+        render(); return;
+      }
+      if (btn.id === "btn-seed-demo") { await seedDemoData(); return; }
+      if (btn.id === "btn-exp-csv") { exportCSV(); return; }
+      if (btn.id === "btn-exp-md") { exportMarkdown(); return; }
+      if (btn.id === "btn-exp-json") { downloadFile("escuta-ux-v1.json", JSON.stringify(state.responses, null, 2), "application/json"); return; }
+      if (btn.id === "btn-print-pdf") { window.print(); return; }
+    });
+
+    initFirebaseIfConfigured().then(() => render());
+  </script>
+</body>
+</html>
